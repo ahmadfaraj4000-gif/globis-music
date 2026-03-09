@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GLOBIS MUSIC — Mix. Master. Impact.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+:root {
+  --black: #050505;
+  --dark: #0d0d0d;
+  --dark2: #141414;
+  --dark3: #1c1c1c;
+  --yellow: #f5c518;
+  --yellow2: #ffd740;
+  --yellow-dim: rgba(245,197,24,0.12);
+  --yellow-glow: rgba(245,197,24,0.25);
+  --white: #ffffff;
+  --gray: #888;
+  --light-gray: #b0b0b0;
+  --border: rgba(245,197,24,0.15);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--yellow); border-radius: 4px; }
+
+/* ====== NOISE OVERLAY ====== */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+
+/* ====== LOGO SVG (modernized) ====== */
+.logo-mark {
+  display: flex; align-items: center; gap: 12px; text-decoration: none;
+}
+.logo-icon {
+  width: 48px; height: 48px; position: relative; flex-shrink: 0;
+}
+.logo-icon svg { width: 100%; height: 100%; }
+.logo-wordmark {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem; letter-spacing: 3px;
+  color: var(--yellow);
+  line-height: 1;
+  text-shadow: 0 0 20px rgba(245,197,24,0.4);
+}
+.logo-wordmark span { color: var(--white); }
+
+/* ====== NAVBAR ====== */
+.nav {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+  padding: 1.2rem 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(5,5,5,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: all 0.4s;
+}
+.nav.scrolled {
+  padding: 0.8rem 3rem;
+  border-bottom-color: var(--border);
+  background: rgba(5,5,5,0.97);
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+.nav-links a {
+  color: var(--light-gray); text-decoration: none;
+  font-size: 0.9rem; font-weight: 500; letter-spacing: 1px;
+  text-transform: uppercase; transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--yellow); }
+.nav-book {
+  background: var(--yellow); color: var(--black) !important;
+  padding: 0.5rem 1.4rem; border-radius: 4px;
+  font-weight: 700 !important; transition: all 0.3s !important;
+  box-shadow: 0 0 20px rgba(245,197,24,0.3);
+}
+.nav-book:hover { background: var(--yellow2) !important; box-shadow: 0 0 30px rgba(245,197,24,0.6) !important; transform: translateY(-1px); }
+.hamburger { display: none; background: none; border: none; color: var(--yellow); font-size: 1.4rem; cursor: pointer; }
+
+/* ====== HERO ====== */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 3rem 80px;
+  position: relative; overflow: hidden;
+  background: radial-gradient(ellipse at 60% 40%, rgba(245,197,24,0.05) 0%, transparent 60%),
+              var(--black);
+}
+
+/* Waveform background decoration */
+.hero-wave-bg {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 200px;
+  opacity: 0.07; pointer-events: none;
+}
+.hero-globe-glow {
+  position: absolute; right: -100px; top: 50%; transform: translateY(-50%);
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,197,24,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(245,197,24,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,197,24,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse at 30% 50%, black 0%, transparent 70%);
+}
+
+.hero-inner {
+  max-width: 1300px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  position: relative; z-index: 1;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--yellow); border: 1px solid var(--border);
+  padding: 0.35rem 1rem; border-radius: 2px;
+  margin-bottom: 1.5rem;
+  background: var(--yellow-dim);
+}
+.hero-tag::before { content: '▶'; font-size: 0.6rem; }
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4rem, 8vw, 7rem);
+  line-height: 0.95; letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 1.5rem;
+}
+.hero-title .line2 { color: var(--yellow); display: block; text-shadow: 0 0 40px rgba(245,197,24,0.4); }
+.hero-title .line3 { display: block; color: rgba(255,255,255,0.35); font-size: 0.55em; letter-spacing: 6px; margin-top: 0.3rem; }
+
+.hero-sub {
+  color: var(--light-gray); font-size: 1.05rem; line-height: 1.8;
+  max-width: 480px; margin-bottom: 2.5rem;
+}
+.hero-sub strong { color: var(--white); }
+
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Outfit', sans-serif; font-weight: 700;
+  font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;
+  padding: 0.9rem 2rem; border-radius: 4px; text-decoration: none;
+  transition: all 0.3s; cursor: pointer; border: none;
+}
+.btn-yellow {
+  background: var(--yellow); color: var(--black);
+  box-shadow: 0 4px 30px rgba(245,197,24,0.35);
+}
+.btn-yellow:hover { background: var(--yellow2); box-shadow: 0 8px 40px rgba(245,197,24,0.55); transform: translateY(-3px); }
+.btn-outline {
+  background: transparent; color: var(--white);
+  border: 1.5px solid rgba(255,255,255,0.2);
+}
+.btn-outline:hover { border-color: var(--yellow); color: var(--yellow); transform: translateY(-3px); }
+
+/* Hero visual — modernized logo illustration */
+.hero-visual {
+  display: flex; justify-content: center; align-items: center;
+  position: relative;
+}
+.hero-visual-card {
+  position: relative; width: 380px; height: 380px;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-ring {
+  position: absolute;
+  border-radius: 50%; border: 1px solid var(--border);
+  animation: ring-pulse 4s ease-in-out infinite;
+}
+.hero-ring:nth-child(1) { width: 100%; height: 100%; animation-delay: 0s; }
+.hero-ring:nth-child(2) { width: 80%; height: 80%; animation-delay: 0.5s; border-color: rgba(245,197,24,0.1); }
+.hero-ring:nth-child(3) { width: 60%; height: 60%; animation-delay: 1s; }
+@keyframes ring-pulse { 0%,100% { opacity: 0.4; transform: scale(1); } 50% { opacity: 0.9; transform: scale(1.02); } }
+
+.hero-icon-center {
+  position: relative; z-index: 2;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle at 40% 40%, #1a1a1a, #050505);
+  border-radius: 50%; border: 2px solid rgba(245,197,24,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+  box-shadow: 0 0 60px rgba(245,197,24,0.2), inset 0 0 40px rgba(0,0,0,0.8);
+}
+
+/* Floating badges */
+.hero-badge-float {
+  position: absolute; z-index: 3;
+  background: var(--dark2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.7rem 1rem;
+  display: flex; align-items: center; gap: 10px;
+  backdrop-filter: blur(10px);
+  animation: float-badge 3s ease-in-out infinite;
+}
+.hero-badge-float:nth-child(5) { top: 40px; right: 10px; animation-delay: 0.5s; }
+.hero-badge-float:nth-child(6) { bottom: 60px; left: 0px; animation-delay: 1.2s; }
+@keyframes float-badge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.badge-icon { font-size: 1.4rem; }
+.badge-label { font-size: 0.75rem; color: var(--gray); font-family: 'Space Mono', monospace; }
+.badge-val { font-weight: 700; font-size: 0.9rem; color: var(--yellow); }
+
+/* ====== MARQUEE ====== */
+.marquee-section {
+  padding: 1rem 0;
+  background: var(--yellow);
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex; gap: 3rem; white-space: nowrap;
+  animation: marquee 18s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+.marquee-item {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem; letter-spacing: 2px;
+  color: var(--black); flex-shrink: 0;
+  display: flex; align-items: center; gap: 1rem;
+}
+.marquee-item::after { content: '★'; font-size: 0.7rem; opacity: 0.5; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ====== SECTION WRAPPER ====== */
+.section { padding: 110px 3rem; position: relative; }
+.section-inner { max-width: 1300px; margin: 0 auto; }
+.sec-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--yellow); margin-bottom: 0.8rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.sec-label::before { content: ''; width: 24px; height: 1px; background: var(--yellow); }
+.sec-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  letter-spacing: 2px; line-height: 1; text-transform: uppercase;
+}
+.sec-sub { color: var(--light-gray); font-size: 1rem; line-height: 1.8; margin-top: 0.8rem; }
+
+/* ====== SERVICES ====== */
+.services { background: var(--dark); }
+.services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; margin-top: 4rem; border: 1.5px solid var(--border); }
+.service-tile {
+  padding: 3rem; background: var(--dark);
+  border-right: 1.5px solid var(--border);
+  border-bottom: 1.5px solid var(--border);
+  transition: background 0.4s; cursor: pointer; position: relative; overflow: hidden;
+}
+.service-tile::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--yellow), transparent);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.4s;
+}
+.service-tile:hover { background: rgba(245,197,24,0.03); }
+.service-tile:hover::before { transform: scaleX(1); }
+.service-tile:nth-child(2) { border-right: none; }
+.service-tile:nth-child(3) { border-bottom: none; }
+.service-tile:nth-child(4) { border-right: none; border-bottom: none; }
+.tile-num {
+  font-family: 'Bebas Neue', sans-serif; font-size: 5rem;
+  color: rgba(245,197,24,0.07); line-height: 1;
+  position: absolute; top: 1rem; right: 1.5rem;
+}
+.tile-icon { font-size: 2.5rem; margin-bottom: 1.5rem; }
+.tile-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem; letter-spacing: 1px;
+  margin-bottom: 0.8rem;
+}
+.tile-desc { color: var(--gray); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem; }
+.tile-features { list-style: none; }
+.tile-features li {
+  padding: 0.4rem 0; color: var(--light-gray); font-size: 0.88rem;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.tile-features li:last-child { border: none; }
+.tile-features li::before { content: '▸'; color: var(--yellow); font-size: 0.7rem; }
+.tile-price { margin-top: 1.5rem; }
+.tile-price-val {
+  font-family: 'Bebas Neue', sans-serif; font-size: 2rem;
+  color: var(--yellow); letter-spacing: 1px;
+}
+.tile-price-label { color: var(--gray); font-size: 0.8rem; }
+.tile-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 1.5rem; font-weight: 700; font-size: 0.85rem;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--yellow); text-decoration: none;
+  transition: gap 0.3s;
+}
+.tile-cta:hover { gap: 14px; }
+
+/* ====== VIDEOS ====== */
+.videos { background: var(--black); }
+.videos-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3rem; }
+.videos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.video-card {
+  border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  transition: all 0.4s; background: var(--dark);
+}
+.video-card:hover { border-color: rgba(245,197,24,0.4); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+.video-frame { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+.video-info { padding: 1.2rem 1.5rem; }
+.video-artist {
+  font-family: 'Space Mono', monospace; font-size: 0.7rem;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--yellow);
+  margin-bottom: 0.4rem;
+}
+.video-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; }
+.video-tag {
+  display: inline-block; background: var(--yellow-dim); border: 1px solid var(--border);
+  color: var(--yellow); font-size: 0.72rem; padding: 0.2rem 0.6rem;
+  border-radius: 2px; font-family: 'Space Mono', monospace;
+}
+
+/* ====== ARTISTS ====== */
+.artists { background: var(--dark); }
+.artists-grid { display: flex; gap: 1rem; margin-top: 3rem; flex-wrap: wrap; }
+.artist-chip {
+  background: var(--dark2); border: 1px solid var(--border);
+  padding: 0.7rem 1.5rem; border-radius: 3px;
+  font-weight: 600; font-size: 0.9rem; letter-spacing: 0.5px;
+  transition: all 0.3s; cursor: default;
+}
+.artist-chip:hover { background: var(--yellow-dim); border-color: var(--yellow); color: var(--yellow); }
+.artists-stat { display: flex; gap: 4rem; margin-top: 3rem; flex-wrap: wrap; }
+.stat-block { border-left: 3px solid var(--yellow); padding-left: 1.5rem; }
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem;
+  color: var(--yellow); line-height: 1;
+}
+.stat-label { color: var(--gray); font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; margin-top: 0.2rem; }
+
+/* ====== BOOKING ====== */
+.booking { background: var(--black); }
+.booking-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start; margin-top: 3rem; }
+.booking-info p { color: var(--light-gray); line-height: 1.8; margin-bottom: 1.5rem; }
+.avail-days { display: flex; gap: 0.8rem; margin-top: 2rem; flex-wrap: wrap; }
+.day-chip {
+  padding: 0.6rem 1.2rem; border-radius: 4px; font-weight: 700;
+  font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;
+}
+.day-chip.open { background: var(--yellow-dim); border: 1px solid var(--yellow); color: var(--yellow); }
+.day-chip.closed { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: var(--gray); text-decoration: line-through; }
+
+/* Booking form */
+.booking-form {
+  background: var(--dark2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 2.5rem;
+}
+.form-tabs { display: flex; gap: 0; margin-bottom: 2rem; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+.form-tab {
+  flex: 1; padding: 0.8rem; background: transparent; border: none;
+  color: var(--gray); font-family: 'Outfit', sans-serif;
+  font-weight: 700; font-size: 0.85rem; letter-spacing: 1px;
+  text-transform: uppercase; cursor: pointer; transition: all 0.3s;
+}
+.form-tab.active { background: var(--yellow); color: var(--black); }
+.form-section { display: none; }
+.form-section.active { display: block; }
+.form-group { margin-bottom: 1.3rem; }
+.form-label {
+  display: block; font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray);
+  margin-bottom: 0.5rem;
+}
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 4px; color: var(--white);
+  font-family: 'Outfit', sans-serif; font-size: 0.95rem;
+  padding: 0.8rem 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s; outline: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 3px rgba(245,197,24,0.1);
+}
+.form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.2); }
+.form-select option { background: var(--dark2); }
+.form-textarea { resize: vertical; min-height: 110px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* Time slots */
+.time-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-bottom: 1.5rem; }
+.time-slot {
+  padding: 0.5rem; text-align: center;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 3px; font-size: 0.8rem;
+  cursor: pointer; transition: all 0.2s;
+  color: var(--gray);
+}
+.time-slot:hover { border-color: var(--yellow); color: var(--yellow); }
+.time-slot.selected { background: var(--yellow-dim); border-color: var(--yellow); color: var(--yellow); }
+.time-slot.unavailable { opacity: 0.3; cursor: not-allowed; }
+
+.btn-submit {
+  width: 100%; background: var(--yellow); color: var(--black);
+  border: none; padding: 1rem; border-radius: 4px;
+  font-family: 'Outfit', sans-serif; font-weight: 800;
+  font-size: 1rem; letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; transition: all 0.3s;
+  box-shadow: 0 4px 30px rgba(245,197,24,0.3);
+}
+.btn-submit:hover { background: var(--yellow2); box-shadow: 0 8px 40px rgba(245,197,24,0.55); transform: translateY(-2px); }
+
+.form-success {
+  display: none; text-align: center; padding: 2.5rem 1rem;
+}
+.form-success-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+.form-success h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 2px; color: var(--yellow); margin-bottom: 0.5rem; }
+.form-success p { color: var(--light-gray); }
+
+/* Upload zone */
+.upload-zone {
+  border: 2px dashed rgba(245,197,24,0.25);
+  border-radius: 6px; padding: 2rem; text-align: center;
+  cursor: pointer; transition: all 0.3s; margin-bottom: 1.3rem;
+}
+.upload-zone:hover { border-color: var(--yellow); background: var(--yellow-dim); }
+.upload-zone i { font-size: 2rem; color: var(--yellow); margin-bottom: 0.5rem; display: block; }
+.upload-zone p { color: var(--gray); font-size: 0.85rem; }
+
+/* ====== FOOTER ====== */
+.footer {
+  background: var(--dark); border-top: 1px solid var(--border);
+  padding: 60px 3rem 30px;
+}
+.footer-inner { max-width: 1300px; margin: 0 auto; }
+.footer-top {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 4rem; margin-bottom: 3rem;
+}
+.footer-brand p { color: var(--gray); font-size: 0.9rem; line-height: 1.7; margin-top: 1rem; max-width: 320px; }
+.footer-col-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem; letter-spacing: 2px; color: var(--yellow);
+  margin-bottom: 1.2rem;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 0.7rem; }
+.footer-col ul li a { color: var(--gray); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+.footer-col ul li a:hover { color: var(--yellow); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 2rem; display: flex;
+  align-items: center; justify-content: space-between;
+  color: var(--gray); font-size: 0.8rem;
+}
+.footer-social { display: flex; gap: 1rem; }
+.social-btn {
+  width: 36px; height: 36px; border-radius: 4px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gray); text-decoration: none;
+  transition: all 0.3s;
+}
+.social-btn:hover { background: var(--yellow-dim); border-color: var(--yellow); color: var(--yellow); }
+
+/* ====== SCROLL ANIMATIONS ====== */
+.fade-up { opacity: 0; transform: translateY(40px); transition: opacity 0.7s, transform 0.7s; }
+.fade-up.visible { opacity: 1; transform: none; }
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .hero-visual { display: none; }
+  .booking-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .service-tile { border-right: none !important; }
+  .service-tile:last-child { border-bottom: none !important; }
+  .service-tile { border-bottom: 1.5px solid var(--border) !important; }
+}
+@media (max-width: 768px) {
+  .nav { padding: 1rem 1.5rem; }
+  .nav.scrolled { padding: 0.7rem 1.5rem; }
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column; position: fixed;
+    top: 65px; left: 0; width: 100%; background: rgba(5,5,5,0.98);
+    padding: 2rem 1.5rem; gap: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .hamburger { display: block; }
+  .section { padding: 80px 1.5rem; }
+  .hero { padding: 100px 1.5rem 60px; }
+  .hero-title { font-size: 4rem; }
+  .videos-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
+  .time-slots { grid-template-columns: repeat(3, 1fr); }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+  .videos-header { flex-direction: column; gap: 1rem; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ====== NAV ====== -->
+<nav class="nav" id="nav">
+  <a href="#home" class="logo-mark">
+    <!-- Modernized SVG logo icon -->
+    <div class="logo-icon">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Globe -->
+        <circle cx="24" cy="20" r="14" stroke="#f5c518" stroke-width="1.5" fill="none"/>
+        <ellipse cx="24" cy="20" rx="6" ry="14" stroke="#f5c518" stroke-width="1" fill="none" opacity="0.6"/>
+        <line x1="10" y1="20" x2="38" y2="20" stroke="#f5c518" stroke-width="1" opacity="0.6"/>
+        <line x1="12" y1="13" x2="36" y2="13" stroke="#f5c518" stroke-width="0.8" opacity="0.4"/>
+        <line x1="12" y1="27" x2="36" y2="27" stroke="#f5c518" stroke-width="0.8" opacity="0.4"/>
+        <!-- Headphones arc -->
+        <path d="M13 20 Q13 9 24 9 Q35 9 35 20" stroke="#f5c518" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Headphone pads -->
+        <rect x="10" y="19" width="5" height="8" rx="2" fill="#f5c518"/>
+        <rect x="33" y="19" width="5" height="8" rx="2" fill="#f5c518"/>
+        <!-- Seat/person hint -->
+        <circle cx="24" cy="38" r="3" fill="#f5c518" opacity="0.7"/>
+        <line x1="24" y1="34" x2="24" y2="41" stroke="#f5c518" stroke-width="1.5" opacity="0.5"/>
+      </svg>
+    </div>
+    <span class="logo-wordmark">GLOBIS<span>MUSIC</span></span>
+  </a>
+  <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Featured Work</a></li>
+    <li><a href="#artists">Artists</a></li>
+    <li><a href="#booking" class="nav-book">Book a Session</a></li>
+  </ul>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section id="home" class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-globe-glow"></div>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag">Hartford, CT · Est. 2009 · Jamaica</div>
+      <h1 class="hero-title">
+        Mix.
+        <span class="line2">Master.</span>
+        <span class="line3">Impact.</span>
+      </h1>
+      <p class="hero-sub">
+        <strong>Globis</strong> is a recording, mixing & mastering engineer with <strong>15+ years</strong> of industry experience — from the streets of Jamaica to charting records worldwide.
+      </p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn btn-yellow"><i class="fas fa-microphone"></i> Book Your Session</a>
+        <a href="#work" class="btn btn-outline"><i class="fas fa-play"></i> Hear The Work</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-visual-card">
+        <div class="hero-ring"></div>
+        <div class="hero-ring"></div>
+        <div class="hero-ring"></div>
+        <div class="hero-icon-center">🌍</div>
+        <div class="hero-badge-float">
+          <div class="badge-icon">🎚️</div>
+          <div>
+            <div class="badge-label">Experience</div>
+            <div class="badge-val">15+ Years</div>
+          </div>
+        </div>
+        <div class="hero-badge-float">
+          <div class="badge-icon">🏆</div>
+          <div>
+            <div class="badge-label">Charting Hits</div>
+            <div class="badge-val">Jamaica Top 50</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Waveform SVG -->
+  <svg class="hero-wave-bg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <path d="M0,60 Q30,20 60,60 Q90,100 120,60 Q150,20 180,60 Q210,100 240,60 Q270,20 300,60 Q330,100 360,60 Q390,20 420,60 Q450,100 480,60 Q510,20 540,60 Q570,100 600,60 Q630,20 660,60 Q690,100 720,60 Q750,20 780,60 Q810,100 840,60 Q870,20 900,60 Q930,100 960,60 Q990,20 1020,60 Q1050,100 1080,60 Q1110,20 1140,60 Q1170,100 1200,60 Q1230,20 1260,60 Q1290,100 1320,60 Q1350,20 1380,60 Q1410,100 1440,60 L1440,120 L0,120 Z" fill="#f5c518"/>
+  </svg>
+</section>
+
+<!-- ====== MARQUEE ====== -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item">Recording</div>
+    <div class="marquee-item">Mixing</div>
+    <div class="marquee-item">Mastering</div>
+    <div class="marquee-item">BadGalReni</div>
+    <div class="marquee-item">1Trax</div>
+    <div class="marquee-item">Brook BK</div>
+    <div class="marquee-item">JQUAN</div>
+    <div class="marquee-item">Agent Di Realist</div>
+    <div class="marquee-item">Jamaica Top 50</div>
+    <div class="marquee-item">Hartford CT</div>
+    <!-- duplicate for seamless loop -->
+    <div class="marquee-item">Recording</div>
+    <div class="marquee-item">Mixing</div>
+    <div class="marquee-item">Mastering</div>
+    <div class="marquee-item">BadGalReni</div>
+    <div class="marquee-item">1Trax</div>
+    <div class="marquee-item">Brook BK</div>
+    <div class="marquee-item">JQUAN</div>
+    <div class="marquee-item">Agent Di Realist</div>
+    <div class="marquee-item">Jamaica Top 50</div>
+    <div class="marquee-item">Hartford CT</div>
+  </div>
+</div>
+
+<!-- ====== SERVICES ====== -->
+<section id="services" class="section services">
+  <div class="section-inner">
+    <div class="sec-label fade-up">What We Offer</div>
+    <h2 class="sec-title fade-up">Services</h2>
+    <p class="sec-sub fade-up">Whether you're stepping into the studio or sending files from anywhere in the world — Globis delivers.</p>
+
+    <div class="services-grid" style="margin-top:3rem;">
+      <div class="service-tile fade-up">
+        <div class="tile-num">01</div>
+        <div class="tile-icon">🎙️</div>
+        <div class="tile-title">Recording Session</div>
+        <p class="tile-desc">Come in the studio and work directly with Globis. Professional-grade recording environment built for artists who take their craft seriously.</p>
+        <ul class="tile-features">
+          <li>Full studio session (2–4 hrs)</li>
+          <li>Vocal tracking & instrumental alignment</li>
+          <li>Real-time engineer feedback</li>
+          <li>Rough mix included</li>
+        </ul>
+        <div class="tile-price">
+          <div class="tile-price-val">Contact for Rate</div>
+          <div class="tile-price-label">Fri – Sun · Hartford, CT</div>
+        </div>
+        <a href="#booking" class="tile-cta">Book Studio Session <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-tile fade-up" style="transition-delay:0.1s">
+        <div class="tile-num">02</div>
+        <div class="tile-icon">🎚️</div>
+        <div class="tile-title">Mixing & Mastering</div>
+        <p class="tile-desc">Bring your raw tracks to life. Full mix-down, balance, EQ, compression, and a master that translates on every speaker — from earbuds to the club.</p>
+        <ul class="tile-features">
+          <li>Stem mixing & multi-track processing</li>
+          <li>Frequency balancing & dynamics</li>
+          <li>Mastered for streaming & radio</li>
+          <li>2 revision rounds included</li>
+        </ul>
+        <div class="tile-price">
+          <div class="tile-price-val">Starting at $150</div>
+          <div class="tile-price-label">Per track · Full mix + master</div>
+        </div>
+        <a href="#booking" class="tile-cta">Get Mixed & Mastered <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-tile fade-up" style="transition-delay:0.2s">
+        <div class="tile-num">03</div>
+        <div class="tile-icon">🌐</div>
+        <div class="tile-title">Online Mixing Service</div>
+        <p class="tile-desc">No need to be in Hartford. Send your stems online and Globis handles the mix from anywhere in the world. Same quality. Zero travel required.</p>
+        <ul class="tile-features">
+          <li>Submit stems via file upload</li>
+          <li>24–72hr turnaround</li>
+          <li>WAV/MP3 delivery</li>
+          <li>Email communication throughout</li>
+        </ul>
+        <div class="tile-price">
+          <div class="tile-price-val">Starting at $100</div>
+          <div class="tile-price-label">Per track · Online delivery</div>
+        </div>
+        <a href="#booking" class="tile-cta">Submit Your Stems <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-tile fade-up" style="transition-delay:0.3s">
+        <div class="tile-num">04</div>
+        <div class="tile-icon">🏆</div>
+        <div class="tile-title">Full Production Package</div>
+        <p class="tile-desc">From scratch to final master. Ideal for artists building a debut EP or album. Globis oversees the entire sonic journey of your project.</p>
+        <ul class="tile-features">
+          <li>Multi-track recording sessions</li>
+          <li>Complete mix + master for each track</li>
+          <li>Promo-ready final deliverables</li>
+          <li>Priority scheduling included</li>
+        </ul>
+        <div class="tile-price">
+          <div class="tile-price-val">Custom Quote</div>
+          <div class="tile-price-label">Contact for project pricing</div>
+        </div>
+        <a href="#booking" class="tile-cta">Inquire About Package <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FEATURED WORK ====== -->
+<section id="work" class="section videos">
+  <div class="section-inner">
+    <div class="videos-header">
+      <div>
+        <div class="sec-label fade-up">Mixed & Mastered by Globis</div>
+        <h2 class="sec-title fade-up">Featured Work</h2>
+      </div>
+      <p class="sec-sub fade-up" style="max-width:300px;text-align:right;">Charting records across Jamaica and beyond.</p>
+    </div>
+
+    <div class="videos-grid">
+      <div class="video-card fade-up">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/TasBUYsYdCI" allowfullscreen loading="lazy" title="Brook BK x 1Trax"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-artist">Brook BK × 1Trax</div>
+          <div class="video-title">Jamaica Top 50 Charting Track</div>
+          <span class="video-tag">MIX + MASTER</span>
+          <span class="video-tag" style="margin-left:0.4rem;background:rgba(255,100,0,0.1);border-color:rgba(255,100,0,0.3);color:#ff8c42;">REGGAE / DANCEHALL</span>
+        </div>
+      </div>
+
+      <div class="video-card fade-up" style="transition-delay:0.15s">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/y9-HlFrwKFM" allowfullscreen loading="lazy" title="Agent Di Realist"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-artist">Agent Di Realist</div>
+          <div class="video-title">Official Video</div>
+          <span class="video-tag">MIX + MASTER</span>
+        </div>
+      </div>
+
+      <div class="video-card fade-up" style="transition-delay:0.3s">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/mxn1TZ-bnkQ" allowfullscreen loading="lazy" title="BadGalReni"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-artist">BadGalReni</div>
+          <div class="video-title">Official Video</div>
+          <span class="video-tag">MIX + MASTER</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== ARTISTS ====== -->
+<section id="artists" class="section artists">
+  <div class="section-inner">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;">
+      <div class="fade-up">
+        <div class="sec-label">Clientele</div>
+        <h2 class="sec-title">Artists<br>Worked With</h2>
+        <p class="sec-sub" style="margin-top:1rem;">From Hartford to Kingston — Globis has engineered sounds for artists across genres, building a catalog that speaks for itself.</p>
+        <div class="artists-grid" style="margin-top:2rem;">
+          <div class="artist-chip">BadGalReni</div>
+          <div class="artist-chip">1Trax</div>
+          <div class="artist-chip">Brook BK</div>
+          <div class="artist-chip">JQUAN</div>
+          <div class="artist-chip">Agent Di Realist</div>
+        </div>
+      </div>
+      <div class="fade-up" style="transition-delay:0.2s">
+        <div class="artists-stat">
+          <div class="stat-block">
+            <div class="stat-num">15+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-num">50+</div>
+            <div class="stat-label">Tracks Charted</div>
+          </div>
+        </div>
+        <div class="artists-stat" style="margin-top:2rem;">
+          <div class="stat-block">
+            <div class="stat-num">JAM</div>
+            <div class="stat-label">Top 50 Chart</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-num">2</div>
+            <div class="stat-label">Locations: JA + CT</div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;padding:1.5rem;background:var(--yellow-dim);border:1px solid var(--border);border-radius:6px;">
+          <p style="color:var(--light-gray);font-size:0.9rem;line-height:1.8;font-style:italic;">
+            "Originally from Jamaica, now based in Hartford — Globis brings the authentic Caribbean sound engineering tradition merged with modern production techniques."
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== BOOKING ====== -->
+<section id="booking" class="section booking">
+  <div class="section-inner">
+    <div class="booking-grid">
+      <div class="fade-up">
+        <div class="sec-label">Sessions</div>
+        <h2 class="sec-title">Book Your<br>Session</h2>
+        <p style="color:var(--light-gray);line-height:1.8;margin-top:1rem;">
+          Ready to take your sound to the next level? Book a studio session in Hartford or submit your stems online for a professional mix and master.
+        </p>
+        <p style="color:var(--light-gray);line-height:1.8;margin-top:1rem;">
+          Globis works closely with every artist to ensure the final product matches the vision. No cookie-cutter sound — just real engineering.
+        </p>
+
+        <div style="margin-top:2.5rem;">
+          <div style="font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:2px;color:var(--yellow);margin-bottom:1rem;text-transform:uppercase;">Studio Availability</div>
+          <div class="avail-days">
+            <div class="day-chip closed">Monday</div>
+            <div class="day-chip closed">Tuesday</div>
+            <div class="day-chip closed">Wednesday</div>
+            <div class="day-chip closed">Thursday</div>
+            <div class="day-chip open">Friday ✓</div>
+            <div class="day-chip open">Saturday ✓</div>
+            <div class="day-chip open">Sunday ✓</div>
+          </div>
+        </div>
+
+        <div style="margin-top:2.5rem;display:flex;flex-direction:column;gap:1rem;">
+          <div style="display:flex;gap:1rem;align-items:center;">
+            <div style="width:40px;height:40px;background:var(--yellow-dim);border:1px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--yellow);font-size:1rem;">📍</div>
+            <div>
+              <div style="font-weight:600;font-size:0.9rem;">Hartford, Connecticut</div>
+              <div style="color:var(--gray);font-size:0.8rem;">Address provided upon booking confirmation</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:center;">
+            <div style="width:40px;height:40px;background:var(--yellow-dim);border:1px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--yellow);font-size:1rem;">📧</div>
+            <div>
+              <div style="font-weight:600;font-size:0.9rem;">bookings@globismusic.com</div>
+              <div style="color:var(--gray);font-size:0.8rem;">Response within 24 hours</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up" style="transition-delay:0.2s">
+        <div class="booking-form">
+          <div class="form-tabs">
+            <button class="form-tab active" onclick="switchTab('studio', this)">🎙️ Studio Session</button>
+            <button class="form-tab" onclick="switchTab('online', this)">🌐 Online Stems</button>
+          </div>
+
+          <!-- Studio Session Form -->
+          <div class="form-section active" id="tab-studio">
+            <div id="studio-form-wrap">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">First Name</label>
+                  <input class="form-input" type="text" placeholder="Your name" id="s-fname" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Last Name</label>
+                  <input class="form-input" type="text" placeholder="Last name" id="s-lname" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input class="form-input" type="email" placeholder="your@email.com" id="s-email" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input class="form-input" type="tel" placeholder="(860) 000-0000" id="s-phone" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Artist / Stage Name</label>
+                <input class="form-input" type="text" placeholder="Your artist name" id="s-artist" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Preferred Day</label>
+                <select class="form-select" id="s-day">
+                  <option value="">Select a day</option>
+                  <option>Friday</option>
+                  <option>Saturday</option>
+                  <option>Sunday</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Preferred Time Slot</label>
+                <div class="time-slots" id="timeSlots">
+                  <div class="time-slot" onclick="selectTime(this)">10:00 AM</div>
+                  <div class="time-slot" onclick="selectTime(this)">12:00 PM</div>
+                  <div class="time-slot" onclick="selectTime(this)">2:00 PM</div>
+                  <div class="time-slot" onclick="selectTime(this)">4:00 PM</div>
+                  <div class="time-slot" onclick="selectTime(this)">6:00 PM</div>
+                  <div class="time-slot" onclick="selectTime(this)">8:00 PM</div>
+                  <div class="time-slot unavailable">10:00 PM</div>
+                  <div class="time-slot unavailable">11:00 PM</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Service Type</label>
+                <select class="form-select" id="s-service">
+                  <option value="">Select service</option>
+                  <option>Recording Session</option>
+                  <option>Mixing & Mastering</option>
+                  <option>Full Production Package</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tell Globis About Your Project</label>
+                <textarea class="form-textarea" placeholder="Genre, vibe, references, how many tracks..." id="s-notes"></textarea>
+              </div>
+              <button class="btn-submit" onclick="submitBooking('studio')">
+                <i class="fas fa-calendar-check"></i> &nbsp;REQUEST SESSION
+              </button>
+            </div>
+            <div class="form-success" id="studio-success">
+              <div class="form-success-icon">🎚️</div>
+              <h3>Session Requested!</h3>
+              <p>Globis will hit you back within 24 hours to confirm your booking details.</p>
+            </div>
+          </div>
+
+          <!-- Online Stems Form -->
+          <div class="form-section" id="tab-online">
+            <div id="online-form-wrap">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">First Name</label>
+                  <input class="form-input" type="text" placeholder="Your name" id="o-fname" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Last Name</label>
+                  <input class="form-input" type="text" placeholder="Last name" id="o-lname" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input class="form-input" type="email" placeholder="your@email.com" id="o-email" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Artist / Stage Name</label>
+                <input class="form-input" type="text" placeholder="Your artist name" id="o-artist" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Number of Tracks</label>
+                <select class="form-select" id="o-tracks">
+                  <option value="">Select</option>
+                  <option>1 Track</option>
+                  <option>2–3 Tracks</option>
+                  <option>4–6 Tracks</option>
+                  <option>EP (7+ tracks)</option>
+                  <option>Full Album</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Service Needed</label>
+                <select class="form-select" id="o-service">
+                  <option value="">Select service</option>
+                  <option>Mix Only</option>
+                  <option>Master Only</option>
+                  <option>Mix + Master</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Genre</label>
+                <select class="form-select" id="o-genre">
+                  <option value="">Select genre</option>
+                  <option>Reggae / Dancehall</option>
+                  <option>Hip-Hop / Rap</option>
+                  <option>R&B / Soul</option>
+                  <option>Afrobeats</option>
+                  <option>Pop</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="upload-zone" onclick="document.getElementById('stemFile').click()">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p><strong>Drop stems here or click to browse</strong></p>
+                <p>WAV, AIFF, ZIP accepted · Max 2GB · Or share a WeTransfer/Dropbox link below</p>
+                <input type="file" id="stemFile" style="display:none" multiple accept=".wav,.aiff,.zip,.mp3" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Stem File Link (optional)</label>
+                <input class="form-input" type="url" placeholder="WeTransfer, Dropbox, Google Drive link..." id="o-link" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Reference Tracks & Notes</label>
+                <textarea class="form-textarea" placeholder="Share reference tracks, the vibe you're going for, any specific instructions for Globis..." id="o-notes"></textarea>
+              </div>
+              <button class="btn-submit" onclick="submitBooking('online')">
+                <i class="fas fa-paper-plane"></i> &nbsp;SUBMIT FOR MIXING
+              </button>
+            </div>
+            <div class="form-success" id="online-success">
+              <div class="form-success-icon">🌐</div>
+              <h3>Submission Received!</h3>
+              <p>Globis will review your stems and get back to you within 24 hours with a quote and timeline.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="logo-mark">
+          <div class="logo-icon" style="width:36px;height:36px;">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="20" r="14" stroke="#f5c518" stroke-width="1.5" fill="none"/>
+              <ellipse cx="24" cy="20" rx="6" ry="14" stroke="#f5c518" stroke-width="1" fill="none" opacity="0.6"/>
+              <line x1="10" y1="20" x2="38" y2="20" stroke="#f5c518" stroke-width="1" opacity="0.6"/>
+              <path d="M13 20 Q13 9 24 9 Q35 9 35 20" stroke="#f5c518" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <rect x="10" y="19" width="5" height="8" rx="2" fill="#f5c518"/>
+              <rect x="33" y="19" width="5" height="8" rx="2" fill="#f5c518"/>
+            </svg>
+          </div>
+          <span class="logo-wordmark" style="font-size:1.3rem;">GLOBIS<span>MUSIC</span></span>
+        </a>
+        <p>Professional recording, mixing & mastering engineer. 15+ years of industry experience. Hartford, CT — Originally from Jamaica. Under Globis Music.</p>
+        <div class="footer-social" style="margin-top:1.5rem;">
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-soundcloud"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-spotify"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Services</div>
+        <ul>
+          <li><a href="#services">Recording Sessions</a></li>
+          <li><a href="#services">Mixing & Mastering</a></li>
+          <li><a href="#services">Online Stem Service</a></li>
+          <li><a href="#services">Full Production</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Booking</div>
+        <ul>
+          <li><a href="#booking">Book a Session</a></li>
+          <li><a href="#booking">Submit Stems Online</a></li>
+          <li><a href="mailto:bookings@globismusic.com">bookings@globismusic.com</a></li>
+          <li><a href="#booking">Friday – Sunday</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="yr2"></span> Globis Music. Hartford, CT. All rights reserved.</span>
+      <span>Mix. Master. Impact.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Year
+document.getElementById('yr2').textContent = new Date().getFullYear();
+
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// Scroll animation
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+// Time slot selection
+function selectTime(el) {
+  if (el.classList.contains('unavailable')) return;
+  document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// Form tab switch
+function switchTab(tab, btn) {
+  document.querySelectorAll('.form-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+// Form submission
+function submitBooking(type) {
+  const formWrap = document.getElementById(type + '-form-wrap');
+  const success = document.getElementById(type + '-success');
+  formWrap.style.display = 'none';
+  success.style.display = 'block';
+}
+
+// Upload zone drag & drop
+const uploadZone = document.querySelector('.upload-zone');
+if (uploadZone) {
+  uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.style.borderColor = '#f5c518'; uploadZone.style.background = 'rgba(245,197,24,0.08)'; });
+  uploadZone.addEventListener('dragleave', () => { uploadZone.style.borderColor = ''; uploadZone.style.background = ''; });
+  uploadZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadZone.innerHTML = `<i class="fas fa-check-circle" style="color:#f5c518;font-size:2rem;display:block;margin-bottom:0.5rem;"></i><p><strong>${e.dataTransfer.files.length} file(s) ready</strong></p>`;
+  });
+}
+</script>
+</body>
+</html>
