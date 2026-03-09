@@ -858,7 +858,7 @@ body::before {
           <div style="display:flex;gap:1rem;align-items:center;">
             <div style="width:40px;height:40px;background:var(--yellow-dim);border:1px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--yellow);font-size:1rem;">📧</div>
             <div>
-              <div style="font-weight:600;font-size:0.9rem;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="02606d6d696b6c657142656e6d606b716f77716b612c616d6f">Globismixandmaster+website@gmail.com</a></div>
+              <div style="font-weight:600;font-size:0.9rem;"><a href="mailto:globismixandmaster@gmail.com" style="color:inherit;text-decoration:none;">globismixandmaster@gmail.com</a></div>
               <div style="color:var(--gray);font-size:0.8rem;">Response within 24 hours</div>
             </div>
           </div>
@@ -1066,7 +1066,7 @@ body::before {
         <ul>
           <li><a href="#booking">Book a Session</a></li>
           <li><a href="#booking">Submit Stems Online</a></li>
-          <li><a href="/cdn-cgi/l/email-protection#a2c0cdcdc9cbccc5d1e2c5cecdc0cbd1cfd7d1cbc18cc1cdcf"><span class="__cf_email__" data-cfemail="1f7d7070747671786c5f7873707d766c726a6c767c317c7072">[email&#160;protected]</span></a></li>
+          <li><a href="mailto:globismixandmaster@gmail.com">globismixandmaster@gmail.com</a></li>
           <li><a href="#booking">Friday – Sunday</a></li>
         </ul>
       </div>
@@ -1078,7 +1078,7 @@ body::before {
   </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 // Year
 document.getElementById('yr2').textContent = new Date().getFullYear();
 
@@ -1128,7 +1128,9 @@ if (uploadZone) {
   uploadZone.addEventListener('dragleave', () => { uploadZone.style.borderColor = ''; uploadZone.style.background = ''; });
   uploadZone.addEventListener('drop', (e) => {
     e.preventDefault();
-    uploadZone.innerHTML = `<i class="fas fa-check-circle" style="color:#f5c518;font-size:2rem;display:block;margin-bottom:0.5rem;"></i><p><strong>${e.dataTransfer.files.length} file(s) ready</strong></p>`;
+    uploadZone.innerHTML = e.dataTransfer.files[0] ? e.dataTransfer.files[0].name : '';
+    uploadZone.style.borderColor = '#f5c518';
+    uploadZone.querySelector('p').textContent = uploadZone.innerHTML.includes(e.dataTransfer.files[0]?.name) ? e.dataTransfer.files[0].name : 'File ready to upload';
   });
 }
 </script>
